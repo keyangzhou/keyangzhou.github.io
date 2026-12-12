@@ -57,7 +57,7 @@
     settings.addEventListener("click", function () { panel.hidden = !panel.hidden; if (!panel.hidden) panel.querySelector("button").focus({preventScroll:true}); });
     var choice = read();
     if (choice === "granted") enable();
-    else { window["ga-disable-" + id] = true; if (choice !== "denied") panel.hidden = false; }
+    else { window["ga-disable-" + id] = true; /* No automatic popup; visitors may opt in through the footer. */ }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
